@@ -23,8 +23,8 @@ Toggle numbers/ranges (e.g. 3 7-9), a=all, n=none, b=base, Enter=done:
 | Area | Tools | For |
 |---|---|---|
 | JS | Node 24, Bun, pnpm | inkling, cliproxy panel, punch-in, Col (Node 24 exactly) |
-| Rust | rustup (stable; repos pin their own toolchains) | topsy, hyperkey, zest, orca, snipsy, fframes |
-| Windows native | VS Build Tools (MSVC), MinGW gcc, Windows SDK `fxc`, LLVM, Inno Setup | GPUI apps, hyperkey, zest |
+| Rust | rustup (stable; repos pin their own toolchains) | topsy, hyperkey, orca, snipsy, fframes |
+| Windows native | VS Build Tools (MSVC), MinGW gcc, Windows SDK `fxc`, LLVM, Inno Setup | GPUI apps, hyperkey |
 | Go | Go | cliproxy |
 | Media | ffmpeg (shared + dev libs), ImageMagick, libclang | fframes, inkling |
 | CLIs | gh, ripgrep, fzf, jq, zoxide, neovim, uv, sccache, actionlint | everyday |
@@ -84,4 +84,4 @@ Not captured: logins/tokens, agent history, OpenCode `service.json`, Devin-image
 - Rex on Linux/Windows needs the beta download URLs in `secrets.env` (see AGENT_SETUP.md).
 - T3 Code `settings.json` is only merged while T3 Code isn't running.
 - macOS privacy permissions can only be granted by clicking (or MDM); `scripts/agent-access.sh --check` lists them.
-- The Windows GPUI apps (topsy, hyperkey, zest, orca, snipsy) only build on Windows.
+- The Windows GPUI apps (topsy, hyperkey, orca, snipsy) only build on Windows.

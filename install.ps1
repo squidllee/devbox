@@ -164,7 +164,7 @@ $StepImpl = @{
       Run { winget install --exact --id Microsoft.VisualStudio.2022.BuildTools --silent --accept-package-agreements --accept-source-agreements `
               --override '--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended' }
     }
-    # GNU-pinned crates (topsy, orca, zest) fetch their toolchain from rust-toolchain.toml on first build.
+    # GNU-pinned crates (topsy, orca) fetch their toolchain from rust-toolchain.toml on first build.
     if (Have rustup) { Run { rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal -c clippy,rustfmt } }
     # Env vars the laptop has: GPUI shader compiler, libclang (fframes), shared FFmpeg (fframes).
     $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\fxc.exe" -ErrorAction SilentlyContinue |
