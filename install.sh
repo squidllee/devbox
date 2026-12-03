@@ -6,16 +6,17 @@
 #   ./install.sh --profile custom --items node,bun,claude   pick non-interactively
 #   ./install.sh --list                  show every item
 #   ./install.sh --dry-run | --config-only | --desktop (Linux GUI apps without $DISPLAY)
+#   ./install.sh --reset                 replace agent/T3 settings with config/ exactly (backups kept)
 # Secrets (env or secrets.env): see secrets.env.example
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PROFILE=full DRY=0 CONFIG_ONLY=0 DESKTOP=0 ITEMS_ARG="" LIST=0
+PROFILE=full DRY=0 RESET=0 CONFIG_ONLY=0 DESKTOP=0 ITEMS_ARG="" LIST=0
 while [ $# -gt 0 ]; do case $1 in
   --profile) PROFILE=$2; shift ;;   --profile=*) PROFILE=${1#*=} ;;
   --items) ITEMS_ARG=$2; shift ;;   --items=*) ITEMS_ARG=${1#*=} ;;
-  --dry-run) DRY=1 ;; --config-only) CONFIG_ONLY=1 ;; --desktop) DESKTOP=1 ;; --list) LIST=1 ;;
-  -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+  --dry-run) DRY=1 ;; --config-only) CONFIG_ONLY=1 ;; --desktop) DESKTOP=1 ;; --list) LIST=1 ;; --reset) RESET=1 ;;
+  -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
   *) echo "unknown flag: $1" >&2; exit 2 ;;
 esac; shift; done
 [ -n "$ITEMS_ARG" ] && PROFILE=custom
@@ -322,7 +323,7 @@ if [ -n "$CONFIG" ]; then
     done
   fi
   if have "$NODE" || [ -x "$NODE" ]; then
-    args=(--only="$CONFIG"); [ $DRY = 1 ] && args+=(--dry-run)
+    args=(--only="$CONFIG"); [ $DRY = 1 ] && args+=(--dry-run); [ $RESET = 1 ] && args+=(--reset)
     "$NODE" scripts/apply-config.mjs "${args[@]}"
   else warn "No Node runtime found; config not applied."
   fi

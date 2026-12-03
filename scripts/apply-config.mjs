@@ -2,7 +2,8 @@
 // Copies ./config onto this machine (macOS, Linux, Windows). Idempotent.
 // Merges into existing config instead of replacing it: synced values win, but
 // anything only this machine has (extra providers, MCP servers, env) is kept.
-// Usage: node scripts/apply-config.mjs [--dry-run] [--only=t3,git,claude,skills,codex,opencode]
+// --reset replaces the settings files with the synced ones exactly (old file kept as .bak-devbox).
+// Usage: node scripts/apply-config.mjs [--dry-run] [--reset] [--only=t3,git,claude,skills,codex,opencode]
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -12,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = path.join(repo, "config");
 const dry = process.argv.includes("--dry-run");
+const reset = process.argv.includes("--reset");
 const home = os.homedir();
 const isWin = process.platform === "win32";
 const sections = {};
@@ -90,7 +92,7 @@ sections.claude = () => {
   const dir = process.env.CLAUDE_CONFIG_DIR || path.join(home, ".claude");
   console.log("Claude Code ->", dir);
   const tpl = readJson(src("claude/settings.json"));
-  const local = readJson(path.join(dir, "settings.json"));
+  const local = reset ? {} : readJson(path.join(dir, "settings.json"));
   const out = { ...local, ...tpl };
   if (local.env || tpl.env) out.env = { ...local.env, ...tpl.env };
   writeJson(path.join(dir, "settings.json"), out);
@@ -114,7 +116,7 @@ sections.codex = () => {
   console.log("Codex ->", dir);
   const tpl = readText(src("codex/config.toml"));
   if (tpl !== null) {
-    const local = readText(path.join(dir, "config.toml"));
+    const local = reset ? null : readText(path.join(dir, "config.toml"));
     write(path.join(dir, "config.toml"), local === null ? tpl : mergeToml(local, tpl));
   }
   copyFile(src("codex/hooks.json"), path.join(dir, "hooks.json"));
@@ -125,7 +127,7 @@ sections.opencode = () => {
   const dir = path.join(home, ".config", "opencode");
   console.log("OpenCode ->", dir);
   const tpl = readJson(src("opencode/opencode.json"));
-  const local = readJson(path.join(dir, "opencode.json"));
+  const local = reset ? {} : readJson(path.join(dir, "opencode.json"));
   const out = { ...local, ...tpl };
   for (const k of ["mcp", "provider"]) if (local[k] || tpl[k]) out[k] = { ...local[k], ...tpl[k] };
   writeJson(path.join(dir, "opencode.json"), out);
@@ -147,7 +149,7 @@ sections.t3 = () => {
   const keepLocal = ["usageLimitSources", "addProjectBaseDirectory", "branchNamingMode"];
   for (const name of ["settings.json", "client-settings.json"]) {
     if (!fs.existsSync(src("t3", name))) continue;
-    const local = readJson(path.join(t3u, name));
+    const local = reset ? {} : readJson(path.join(t3u, name));
     const out = { ...local, ...readJson(src("t3", name)) };
     for (const k of keepLocal) if (k in local) out[k] = local[k];
     writeJson(path.join(t3u, name), out);

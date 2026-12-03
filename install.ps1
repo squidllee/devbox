@@ -4,8 +4,9 @@
 #   ... -Profile custom                  pick items (remembered for next time)
 #   ... -Items codex,bun,helium          custom profile with these items (+ what they need)
 #   ... -List | -ConfigOnly | -DryRun
+#   ... -Reset                           replace agent/T3 settings with config\ exactly (backups kept)
 # Secrets (env or secrets.env): see secrets.env.example
-param([Alias('Profile')][string]$ProfileName = 'full', [string]$Items, [switch]$List, [switch]$ConfigOnly, [switch]$DryRun)
+param([Alias('Profile')][string]$ProfileName = 'full', [string]$Items, [switch]$List, [switch]$ConfigOnly, [switch]$DryRun, [switch]$Reset)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Set-Location $PSScriptRoot
@@ -240,7 +241,7 @@ if ($config) {
     if ($node) { $env:ELECTRON_RUN_AS_NODE = '1' }
   }
   if ($node) {
-    $a = @("--only=$($config -join ',')"); if ($DryRun) { $a += '--dry-run' }
+    $a = @("--only=$($config -join ',')"); if ($DryRun) { $a += '--dry-run' }; if ($Reset) { $a += '--reset' }
     & $node scripts/apply-config.mjs @a
     Remove-Item env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
   } else { Warn 'No Node runtime found; config not applied (select "node" or install T3 Code).' }

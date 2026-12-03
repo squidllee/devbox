@@ -48,9 +48,14 @@ Or tell an agent on the VM: *"Set this machine up with ~/devbox, profile full, f
 It collects secrets through private prompts, runs the installer, and clicks through what
 can't be scripted (macOS privacy permissions, Tailscale VPN approval, T3 sign-in).
 
-Flags: `--list` (all items), `--profile`, `--items`, `--dry-run`, `--config-only`,
+Flags: `--list` (all items), `--profile`, `--items`, `--dry-run`, `--config-only`, `--reset`,
 `--desktop` (Linux GUI apps without `$DISPLAY`). PowerShell: `-List -Profile -Items -DryRun
--ConfigOnly`. Everything is idempotent.
+-ConfigOnly -Reset`. Everything is idempotent.
+
+Config is merged by default: synced settings win, but anything a machine added itself (extra
+MCP servers, a model proxy) stays. `--reset` replaces the Claude, Codex, OpenCode and T3
+settings files with the synced ones exactly, keeping each old file as `*.bak-devbox`.
+On a new machine both give the same result.
 
 ## Model proxy
 
