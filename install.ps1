@@ -157,14 +157,14 @@ $StepImpl = @{
   }
   'rust' = { if ((Have rustup) -and -not (rustup toolchain list)) { Run { rustup default stable } } }
   'windows-build' = {
-    # MSVC (hyperkey, inkling apps/setup): VS Build Tools 2022 with the C++ workload.
+    # MSVC (inkling apps/setup): VS Build Tools 2022 with the C++ workload.
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $vc = if (Test-Path $vswhere) { & $vswhere -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath }
     if (-not $vc) {
       Run { winget install --exact --id Microsoft.VisualStudio.2022.BuildTools --silent --accept-package-agreements --accept-source-agreements `
               --override '--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended' }
     }
-    # GNU-pinned crates (topsy, orca) fetch their toolchain from rust-toolchain.toml on first build.
+    # topsy is GNU-pinned and fetches their toolchain from rust-toolchain.toml on first build.
     if (Have rustup) { Run { rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal -c clippy,rustfmt } }
     # Env vars the laptop has: GPUI shader compiler, libclang (fframes), shared FFmpeg (fframes).
     $fxc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\fxc.exe" -ErrorAction SilentlyContinue |

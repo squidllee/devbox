@@ -14,7 +14,7 @@ t3            | base    | T3 Code Nightly + settings, themes, keybindings | | | 
 rex           | base    | Rex (Mac app; Linux/Windows server)           | | | | rex |
 
 build-tools   | build   | C toolchain, pkg-config, OpenSSL headers      | | build-essential pkg-config libssl-dev unzip zip | | |
-windows-build | build   | MSVC Build Tools, MinGW gcc, Windows SDK fxc, Inno Setup (Windows) | | | BrechtSanders.WinLibs.POSIX.UCRT Microsoft.WindowsSDK.10.0.26100 JRSoftware.InnoSetup | windows-build | rust
+windows-build | build   | MSVC Build Tools, MinGW gcc, Windows SDK fxc (Windows) | | | BrechtSanders.WinLibs.POSIX.UCRT Microsoft.WindowsSDK.10.0.26100 | windows-build | rust
 llvm          | build   | LLVM / libclang                               | llvm | libclang-dev | LLVM.LLVM | |
 sccache       | build   | sccache (Rust build cache)                    | sccache | | Mozilla.sccache | |
 
