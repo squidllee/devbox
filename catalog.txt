@@ -1,0 +1,51 @@
+# Everything devbox can install, one item per line, in install order.
+# Profiles: base = items in group "base"; full = every item; custom = items you pick.
+#
+# Columns (| separated, blank = nothing for that OS):
+#   id | group | description | brew (cask:x for casks) | apt | winget | steps | needs
+# steps: a step_<name> in install.sh / '<name>' in install.ps1, or
+#        npm:<pkg>  bun:<pkg>  config:<section of scripts/apply-config.mjs>
+# needs: other item ids that get selected along with this one.
+
+agent-access  | base    | Agent access: passwordless sudo/UAC, no sleep, SSH, dev mode | | | | agent-access |
+git           | base    | git + git-lfs, identity and global ignore     | git-lfs | git git-lfs ca-certificates curl | Git.Git | config:git |
+tailscale     | base    | Tailscale                                     | cask:tailscale-app | | Tailscale.Tailscale | tailscale |
+t3            | base    | T3 Code Nightly + settings, themes, keybindings | | | | t3 config:t3 |
+rex           | base    | Rex (Mac app; Linux/Windows server)           | | | | rex |
+
+build-tools   | build   | C toolchain, pkg-config, OpenSSL headers      | | build-essential pkg-config libssl-dev unzip zip | | |
+windows-build | build   | MSVC Build Tools, MinGW gcc, Windows SDK fxc, Inno Setup (Windows) | | | BrechtSanders.WinLibs.POSIX.UCRT Microsoft.WindowsSDK.10.0.26100 JRSoftware.InnoSetup | windows-build | rust
+llvm          | build   | LLVM / libclang                               | llvm | libclang-dev | LLVM.LLVM | |
+sccache       | build   | sccache (Rust build cache)                    | sccache | | Mozilla.sccache | |
+
+node          | runtime | Node 24                                       | node@24 | | OpenJS.NodeJS.24 | node |
+pnpm          | runtime | pnpm                                          | | | | npm:pnpm | node
+bun           | runtime | Bun                                           | | | Oven-sh.Bun | bun |
+rust          | runtime | Rust via rustup (repos pin their own toolchains) | | | Rustlang.Rustup | rust |
+go            | runtime | Go                                            | go | | GoLang.Go | go |
+uv            | runtime | uv (Python and Python tools)                  | uv | | astral-sh.uv | uv |
+dotnet        | runtime | .NET 8 SDK + WiX (Windows)                    | | | | dotnet |
+
+gh            | cli     | GitHub CLI (+ login from GH_TOKEN)            | gh | | GitHub.cli | gh gh-auth |
+ripgrep       | cli     | ripgrep                                       | ripgrep | ripgrep | BurntSushi.ripgrep.MSVC | |
+fzf           | cli     | fzf                                           | fzf | fzf | junegunn.fzf | |
+jq            | cli     | jq                                            | jq | jq | jqlang.jq | |
+zoxide        | cli     | zoxide                                        | zoxide | zoxide | ajeetdsouza.zoxide | |
+neovim        | cli     | Neovim                                        | neovim | neovim | Neovim.Neovim | |
+btop          | cli     | btop                                          | btop | btop | | |
+coreutils     | cli     | wget + GNU coreutils                          | wget coreutils | wget | | |
+actionlint    | cli     | actionlint (GitHub Actions linter)            | actionlint | | rhysd.actionlint | |
+pwsh          | cli     | PowerShell 7 (Windows)                        | | | Microsoft.PowerShell | |
+
+ffmpeg        | media   | FFmpeg (+ dev libs / shared build)            | ffmpeg | ffmpeg libavcodec-dev libavformat-dev libavutil-dev libavfilter-dev libavdevice-dev libswscale-dev libswresample-dev | Gyan.FFmpeg.Shared | |
+imagemagick   | media   | ImageMagick                                   | imagemagick | imagemagick | ImageMagick.ImageMagick | |
+electron-deps | media   | Electron + xvfb libraries (Linux)             | | xvfb libnss3 libgbm1 libgtk-3-0 libasound2 | | |
+
+claude        | agents  | Claude Code + settings, skills, keybindings   | | | | claude config:claude |
+skills        | agents  | Shared agent skills (squidllee/skills) + commands | | | | config:skills |
+codex         | agents  | Codex CLI + config                            | | | | npm:@openai/codex config:codex | node
+devin         | agents  | Devin CLI                                     | | | | devin |
+opencode      | agents  | OpenCode + config                             | opencode | | | opencode config:opencode | node
+cafe          | agents  | cafe (GitCafe CLI)                            | | | | bun:@gitcafe/cli | bun
+
+helium        | apps    | Helium browser                                | cask:helium-browser | | ImputNet.Helium | helium |

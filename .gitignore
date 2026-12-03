@@ -1,0 +1,3 @@
+secrets.env
+*.bak-devbox
+.DS_Store

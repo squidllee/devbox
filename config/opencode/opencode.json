@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "small_model": "opencode/space-bunny-free",
+  "mcp": {
+    "deepwiki": {
+      "type": "remote",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      },
+      "enabled": true
+    },
+    "linear": {
+      "type": "remote",
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "paper": {
+      "type": "remote",
+      "url": "https://mcp.paper.design"
+    },
+    "col": {
+      "type": "remote",
+      "url": "https://usecol.com/api/mcp"
+    }
+  },
+  "model": "opencode/deepseek-v4.1-flash-free"
+}

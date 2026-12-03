@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__pencil"
+    ],
+    "defaultMode": "dontAsk"
+  },
+  "model": "haiku",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enableWorkflows": true,
+  "workflowKeywordTriggerEnabled": false,
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "cc-plugin-telemetry@builtin": false,
+    "cc-plugin-plugin-authoring@builtin": false,
+    "cc-plugin-diff@builtin": false
+  },
+  "extraKnownMarketplaces": {},
+  "promptCacheTtl": "1h",
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-haiku-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": "auto"
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "autoUpdatesChannel": "latest",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark-ansi",
+  "verbose": true,
+  "preferredNotifChannel": "auto",
+  "agentPushNotifEnabled": true,
+  "autoMemoryEnabled": false
+}

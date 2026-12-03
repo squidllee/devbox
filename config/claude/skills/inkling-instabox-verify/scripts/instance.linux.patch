@@ -1,0 +1,294 @@
+diff --git a/.claude/skills/verify-inkling/scripts/instance.ts b/.claude/skills/verify-inkling/scripts/instance.ts
+index 38db46c1..8bba9735 100644
+--- a/.claude/skills/verify-inkling/scripts/instance.ts
++++ b/.claude/skills/verify-inkling/scripts/instance.ts
+@@ -72,7 +72,9 @@ const agentDesktop = (run: RunState, args: string[], options: { stdio?: StdioOpt
+ 
+ // The app's window id comes from list-windows, because several windows can identify as electron.exe.
+ const ourWindows = (run: RunState): Window[] => {
+-  const listed = agentDesktop(run, ["list-windows"]);
++  // Unfiltered, Linux list-windows fails outright on Xfce's window manager (native_window_unproven).
++  const filter = process.platform === "linux" ? ["--app", "electron"] : [];
++  const listed = agentDesktop(run, ["list-windows", ...filter]);
+   if (listed.status !== 0) return [];
+   try {
+     return (JSON.parse(listed.stdout) as Reply<Window[]>).data.filter(
+@@ -91,7 +93,9 @@ const findWindowId = (run: RunState) => {
+ };
+ 
+ // WebView2 nests the setup page past agent-desktop's default depth of 10.
+-const depth = (run: RunState) => (run.installDir ? ["--max-depth", "25"] : []);
++// Linux AT-SPI nests the app's cards around depth 17, past the same default.
++const depth = (run: RunState) =>
++  run.installDir || process.platform === "linux" ? ["--max-depth", "25"] : [];
+ 
+ // A snapshot is read-only, so a failure agent-desktop marks retry:safe (os error 1175) is repeated.
+ const snapshotText = (run: RunState, windowId: string) => {
+@@ -119,7 +123,9 @@ const SAFE_LINK = /^inkling:\/\/capture\?url=[\w.~:/=+-]*$/u;
+ 
+ // Returns the pid of the launcher this run owns (cmd.exe on Windows, bun elsewhere); its tree is the app.
+ const startDetached = (library: string, logPath: string, extraArgs: string[] = []) => {
+-  const app = ["tools/dev/dev-app.ts", `--user-data-dir=${library}`, ...extraArgs];
++  // Linux Chromium builds no AT-SPI tree unless a screen reader is announced; this forces it.
++  const a11y = process.platform === "linux" ? ["--force-renderer-accessibility"] : [];
++  const app = ["tools/dev/dev-app.ts", `--user-data-dir=${library}`, ...a11y, ...extraArgs];
+   if (process.platform !== "win32") {
+     const log = openSync(logPath, "w");
+     const child = spawn(process.execPath, app, {
+@@ -323,7 +329,8 @@ const launch = async (flags: string[]) => {
+   const library = join(base, "library");
+   const agentHome = join(base, "agent-desktop");
+   const evidenceDir = join(root, ".artifacts", "verify-inkling", runId);
+-  mkdirSync(agentHome, { recursive: true });
++  // agent-desktop refuses a state directory that group or others can read (POSIX only).
++  mkdirSync(agentHome, { recursive: true, mode: 0o700 });
+   mkdirSync(evidenceDir, { recursive: true });
+ 
+   const seeded = !flags.includes("--empty");
+@@ -397,6 +404,14 @@ const launch = async (flags: string[]) => {
+ // The receiver's port is random, so it is found from this run's Electron listening sockets (a listener has remote port 0).
+ const receiverPorts = (run: RunState) => {
+   if (run.electronPid === undefined) return [];
++  if (process.platform === "linux") {
++    const listed = spawnSync("ss", ["-Hltnp"], { encoding: "utf8" });
++    return listed.stdout
++      .split("\n")
++      .filter((line) => line.includes(`pid=${run.electronPid},`))
++      .flatMap((line) => /\s127\.0\.0\.1:(\d+)\s/u.exec(line)?.[1] ?? [])
++      .map(Number);
++  }
+   const script = `Get-NetTCPConnection -OwningProcess ${run.electronPid} -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq '127.0.0.1' -and $_.RemotePort -eq 0 } | Select-Object -ExpandProperty LocalPort`;
+   const found = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], {
+     encoding: "utf8",
+@@ -422,6 +437,138 @@ const postCapture = async (run: RunState, url: string) => {
+   return null;
+ };
+ 
++const X_KEYS: Record<string, string> = {
++  return: "Return",
++  enter: "Return",
++  escape: "Escape",
++  esc: "Escape",
++  tab: "Tab",
++  backspace: "BackSpace",
++  delete: "Delete",
++  up: "Up",
++  down: "Down",
++  left: "Left",
++  right: "Right",
++  home: "Home",
++  end: "End",
++  pageup: "Prior",
++  pagedown: "Next",
++  space: "space",
++  cmd: "super",
++  meta: "super",
++};
++const keysym = (combo: string) =>
++  combo
++    .split("+")
++    .map(
++      (part) => X_KEYS[part.toLowerCase()] ?? (/^f\d+$/iu.test(part) ? part.toUpperCase() : part),
++    )
++    .join("+");
++
++// Keystrokes go to our X window only: it is raised first, so nothing else on the box's desktop receives them.
++const xKeys = (run: RunState, command: string[]) => {
++  const search = spawnSync(
++    "xdotool",
++    ["search", "--pid", String(run.electronPid), "--onlyvisible"],
++    {
++      encoding: "utf8",
++    },
++  );
++  const xWindow = search.stdout.split("\n")[0];
++  if (!xWindow) fail("no X window for this run's electron pid");
++  return (
++    spawnSync("xdotool", ["windowactivate", "--sync", xWindow, ...command], {
++      stdio: "inherit",
++    }).status ?? 1
++  );
++};
++
++// Native GTK dialogs never reach AT-SPI (Chromium owns the process's only accessible root),
++// so on Linux they are found as X dialog windows of our pid, seen by screenshot and driven by keys.
++const xDialog = (run: RunState) => {
++  const ids = spawnSync("xdotool", ["search", "--pid", String(run.electronPid)], {
++    encoding: "utf8",
++  })
++    .stdout.split("\n")
++    .filter(Boolean);
++  return ids.find((id) => {
++    const props = spawnSync("xprop", ["-id", id, "_NET_WM_WINDOW_TYPE", "WM_STATE"], {
++      encoding: "utf8",
++    }).stdout;
++    return props.includes("_NET_WM_WINDOW_TYPE_DIALOG") && /window state: Normal/u.test(props);
++  });
++};
++
++const dialogCommand = (run: RunState, args: string[]) => {
++  if (process.platform !== "linux")
++    fail("dialog is Linux-only; on Windows use `windows` and `--window <id>`");
++  const id = xDialog(run);
++  const [action, value] = args;
++  if (!action) {
++    console.log(id ? `dialog ${id} open (keys and screenshots only)` : "no dialog open");
++    process.exit(id ? 0 : 1);
++  }
++  if (!id) fail("no dialog open");
++  const activate = ["windowactivate", "--sync", id];
++  if (action === "press" && value) {
++    const status = spawnSync("xdotool", [...activate, "key", "--clearmodifiers", keysym(value)], {
++      stdio: "inherit",
++    }).status;
++    console.log(
++      JSON.stringify({ ok: status === 0, command: "dialog press", via: "xdotool keystrokes" }),
++    );
++    process.exit(status ?? 1);
++  }
++  if (action === "shot" && value && /^[\w.-]+$/u.test(value)) {
++    const file = join(run.evidenceDir, value.endsWith(".png") ? value : `${value}.png`);
++    spawnSync("xdotool", activate);
++    const shot = spawnSync("scrot", ["--focused", "--overwrite", file], { encoding: "utf8" });
++    if (shot.status !== 0 || !existsSync(file)) fail(`dialog screenshot failed: ${shot.stderr}`);
++    console.log(file);
++    process.exit(0);
++  }
++  fail("usage: dialog | dialog press <combo> | dialog shot <name>");
++};
++
++// A real pointer click at the element's centre; AT-SPI bounds are screen coordinates.
++const xClickRef = (run: RunState, ref: string, button: string) => {
++  const got = agentDesktop(run, ["get", ref, "--property", "bounds"]);
++  const bounds = (() => {
++    try {
++      return (
++        JSON.parse(got.stdout) as Reply<{ value: Record<"x" | "y" | "width" | "height", number> }>
++      ).data?.value;
++    } catch {
++      return undefined;
++    }
++  })();
++  if (!bounds) {
++    process.stdout.write(got.stdout);
++    return 1;
++  }
++  const x = String(Math.round(bounds.x + bounds.width / 2));
++  const y = String(Math.round(bounds.y + bounds.height / 2));
++  const status = xKeys(run, ["mousemove", "--sync", x, y, "click", button]);
++  console.log(
++    JSON.stringify({ ok: status === 0, command: "click", via: "xdotool pointer", x, y, button }),
++  );
++  return status;
++};
++
++// Replaces a field's text the way a person would: focus it, select all, type.
++const xType = (run: RunState, ref: string, text: string) => {
++  const focused = agentDesktop(run, ["click", ref]);
++  if (!focused.stdout.includes('"ok":true')) {
++    process.stdout.write(focused.stdout);
++    return 1;
++  }
++  const selected = xKeys(run, ["key", "--clearmodifiers", "ctrl+a"]);
++  if (selected !== 0) return selected;
++  return text === ""
++    ? xKeys(run, ["key", "--clearmodifiers", "BackSpace"])
++    : xKeys(run, ["type", "--clearmodifiers", "--delay", "8", "--", text]);
++};
++
+ const doctor = () => {
+   const run = currentRun();
+   const table = new Map(listProcesses().map((p) => [p.pid, p]));
+@@ -518,15 +665,43 @@ switch (command) {
+       );
+     break;
+   }
++  case "dialog":
++    dialogCommand(currentRun(), rest);
++    break;
+   case "ad": {
+     const run = currentRun();
++    // agent-desktop 1.1.0's Linux press segfaults Electron's main process, and Chromium's
++    // contenteditable has no AT-SPI SetValue, so both go through xdotool keystrokes on Linux.
++    if (process.platform === "linux" && (rest[0] === "press" || rest[0] === "set-value")) {
++      const [action, target, text] = rest;
++      if (!target)
++        fail(`usage: ad press <combo> --window-id '{window}' | ad set-value <ref> <text>`);
++      const out =
++        action === "press"
++          ? xKeys(run, ["key", "--clearmodifiers", keysym(target)])
++          : xType(run, target, text ?? "");
++      console.log(JSON.stringify({ ok: out === 0, command: action, via: "xdotool keystrokes" }));
++      process.exit(out);
++    }
+     const args = rest.map((arg) =>
+       arg === "{window}"
+         ? (findWindowId(run) ?? fail("no window for this run's electron pid"))
+         : arg,
+     );
+-    const out = agentDesktop(run, args, { stdio: "inherit" });
+-    process.exit(out.status ?? 1);
++    const pointer = { click: "1", expand: "1", "right-click": "3" }[args[0]];
++    if (process.platform !== "linux" || !pointer || !args[1]) {
++      const out = agentDesktop(run, args, { stdio: "inherit" });
++      process.exit(out.status ?? 1);
++    }
++    // AT-SPI menu items and menubuttons refuse semantic clicks, and right-click needs a real
++    // pointer. Only a refusal that delivered nothing falls back to an xdotool click.
++    const out = agentDesktop(run, args);
++    const refused = /"delivery":"not_delivered"/u.test(out.stdout);
++    if (!refused || !/POLICY_DENIED|ACTION_NOT_SUPPORTED/u.test(out.stdout)) {
++      process.stdout.write(out.stdout);
++      process.exit(out.status ?? 1);
++    }
++    process.exit(xClickRef(run, args[1], pointer));
+     break;
+   }
+   case "ref": {
+@@ -564,6 +739,27 @@ switch (command) {
+           console.log(parsed.data.matches[0].ref_id);
+           process.exit(0);
+         }
++        // Linux AT-SPI names the same controls differently: cards are articles, popup buttons plain buttons.
++        const linuxRole = { group: "article", menubutton: "button" }[role];
++        if (
++          parsed.ok &&
++          parsed.data.matches.length === 0 &&
++          linuxRole &&
++          process.platform === "linux"
++        ) {
++          const again = spawnSync(
++            process.execPath,
++            [
++              import.meta.path,
++              "ref",
++              ...rest.map((a, i) => (i === rest.indexOf(role) ? linuxRole : a)),
++            ],
++            {
++              stdio: "inherit",
++            },
++          );
++          process.exit(again.status ?? 1);
++        }
+         if (parsed.ok)
+           fail(`${parsed.data.matches.length} matches for ${role} "${name}"; narrow it`);
+         if (parsed.error?.disposition?.retry !== "safe") break;
+@@ -581,6 +777,9 @@ switch (command) {
+     const args = [...rest];
+     const id = takeOption(args, "--window") ?? findWindowId(run);
+     if (!id) fail("no window for this run's electron pid");
++    // Linux lists the app's open menus in the window tree, never as a menu surface.
++    const surfaceAt = args.indexOf("--surface");
++    if (process.platform === "linux" && args[surfaceAt + 1] === "menu") args.splice(surfaceAt, 2);
+     type Snapshot = Reply<{ snapshot_id: string; tree: SnapshotNode }>;
+     let parsed: Snapshot | undefined;
+     for (let attempt = 0; attempt < 4; attempt++) {
+@@ -631,6 +830,8 @@ switch (command) {
+     const id = findWindowId(run);
+     if (!id) fail("no window for this run's electron pid");
+     const file = join(run.evidenceDir, name.endsWith(".png") ? name : `${name}.png`);
++    // An X11 window capture shows whatever covers it, and other worktrees' apps can share the box's desktop.
++    if (process.platform === "linux") xKeys(run, ["sleep", "0"]);
+     const out = agentDesktop(run, ["screenshot", "--window-id", id, file]);
+     if (out.status !== 0 || !existsSync(file))
+       fail(`screenshot failed: ${out.stdout}${out.stderr}`);

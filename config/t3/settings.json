@@ -1,0 +1,584 @@
+{
+  "favorites": [
+    {
+      "provider": "acpRegistry_devin",
+      "model": "swe-1-6-slow"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4-flash-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/hy3-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/laguna-s-2.1-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/mimo-v2.5-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/muse-spark-1.3-contributor-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/space-bunny-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/step-5-preview-free"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/cat-jam-free"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6-luna"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/deepseek-v4.1-flash-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/glm-5.3-flash-free"
+    },
+    {
+      "provider": "opencode",
+      "model": "opencode/minimax-m3.1-flash-free"
+    },
+    {
+      "provider": "acpRegistry_devin",
+      "model": "swe-2-high"
+    },
+    {
+      "provider": "acpRegistry_devin",
+      "model": "swe-2-flash-high"
+    },
+    {
+      "provider": "claudeAgent",
+      "model": "claude-fable-5-2"
+    }
+  ],
+  "providerModelPreferences": {
+    "opencode": {
+      "hiddenModels": [
+        "opencode/mimo-v2.5-free",
+        "opencode/gemini-4-argon",
+        "opencode/longcat-2.5-preview-free",
+        "opencode/exo-free",
+        "opencode/beam-free",
+        "opencode/claude-fable-5-2",
+        "opencode/flint-40b-free",
+        "opencode/iceman-free",
+        "opencode/inkling-2-small-free",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/muse-ember-1.0",
+        "opencode/muse-wonder-1.0",
+        "opencode/nemotron-3.5-super-vl-free"
+      ],
+      "modelOrder": []
+    },
+    "codex": {
+      "hiddenModels": [
+        "gpt-5.5",
+        "gpt-5.6-luna",
+        "gpt-5.6-terra",
+        "gpt-5.6-sol",
+        "gpt-6-sol",
+        "gpt-6-astra",
+        "gpt-6.1-sol"
+      ],
+      "modelOrder": []
+    },
+    "pi": {
+      "hiddenModels": [
+        "opencode/ling-3.0-flash-fin-free",
+        "opencode/ling-3.1-flash-free",
+        "default",
+        "opencode/claude-fable-5",
+        "opencode/claude-fable-5-1",
+        "opencode/claude-haiku-4-5",
+        "opencode/claude-haiku-5-5",
+        "opencode/claude-opus-4-5",
+        "opencode/claude-opus-4-6",
+        "opencode/claude-opus-4-7",
+        "opencode/claude-opus-4-8",
+        "opencode/claude-opus-5",
+        "opencode/claude-opus-5-5",
+        "opencode/claude-sonnet-4",
+        "opencode/claude-sonnet-4-5",
+        "opencode/claude-sonnet-4-6",
+        "opencode/claude-sonnet-5",
+        "opencode/claude-sonnet-5-5",
+        "opencode/qwen3.5-plus",
+        "opencode/qwen3.6-plus",
+        "opencode/qwen3.8-flash",
+        "opencode/gemini-3-flash",
+        "opencode/gemini-3.1-pro",
+        "opencode/gemini-3.5-flash",
+        "opencode/gemini-3.5-flash-lite",
+        "opencode/gemini-3.6-flash",
+        "opencode/gemini-3.7-flash",
+        "opencode/gemini-3.8-flash",
+        "opencode/gemini-4-argon",
+        "opencode/big-pickle",
+        "opencode/cat-jam-free",
+        "opencode/deepseek-v4-flash",
+        "opencode/deepseek-v4-flash-vision-exp",
+        "opencode/deepseek-v4-pro",
+        "opencode/deepseek-v4.1-flash",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/glm-5",
+        "opencode/glm-5.1",
+        "opencode/glm-5.2",
+        "opencode/glm-5.3",
+        "opencode/glm-5.3-flash",
+        "opencode/kimi-k2.5",
+        "opencode/kimi-k2.6",
+        "opencode/kimi-k2.7-code",
+        "opencode/kimi-k3",
+        "opencode/longcat-2.5-preview-free",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/minimax-m2.5",
+        "opencode/minimax-m2.7",
+        "opencode/minimax-m3",
+        "opencode/mistral-large-4",
+        "opencode/nemotron-3-ultra-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/qwen3.8-max",
+        "opencode/space-bunny-free",
+        "opencode/step-5-preview-free",
+        "opencode/gpt-5",
+        "opencode/gpt-5-codex",
+        "opencode/gpt-5-nano",
+        "opencode/gpt-5.1",
+        "opencode/gpt-5.1-codex",
+        "opencode/gpt-5.1-codex-max",
+        "opencode/gpt-5.1-codex-mini",
+        "opencode/gpt-5.2",
+        "opencode/gpt-5.2-codex",
+        "opencode/gpt-5.3-codex",
+        "opencode/gpt-5.4",
+        "opencode/gpt-5.4-mini",
+        "opencode/gpt-5.4-nano",
+        "opencode/gpt-5.4-pro",
+        "opencode/gpt-5.5",
+        "opencode/gpt-5.5-pro",
+        "opencode/gpt-5.6-luna",
+        "opencode/gpt-5.6-sol",
+        "opencode/gpt-5.6-terra",
+        "opencode/gpt-6-astra",
+        "opencode/gpt-6-luna",
+        "opencode/gpt-6-sol",
+        "opencode/gpt-6.1-sol",
+        "opencode/grok-4.5",
+        "opencode/grok-4.6",
+        "opencode/grok-4.7",
+        "opencode/grok-build-0.1",
+        "opencode/muse-spark-1.2",
+        "opencode/muse-spark-1.3",
+        "opencode/muse-spark-1.3-contributor-free",
+        "opencode/beam-free",
+        "opencode/glm-5.3-flash-free",
+        "opencode/minimax-m3.1-flash-free"
+      ],
+      "modelOrder": []
+    },
+    "claudeAgent": {
+      "hiddenModels": [
+        "claude-haiku-4-5",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-fable-5-1",
+        "claude-fable-5",
+        "claude-opus-5"
+      ],
+      "modelOrder": []
+    },
+    "acpRegistry_devin": {
+      "hiddenModels": [
+        "adaptive",
+        "claude-fable-5-1-medium",
+        "gpt-6-astra-medium",
+        "gpt-6-sol-medium",
+        "gpt-6-luna-medium",
+        "gemini-4-argon-medium",
+        "kimi-k3-high",
+        "glm-5-2",
+        "glm-5-2-1m",
+        "glm-5-3-max",
+        "claude-sonnet-5-5-medium",
+        "gemini-3-8-flash-medium",
+        "claude-opus-4-7-medium",
+        "claude-opus-4-8-medium",
+        "claude-opus-5-medium",
+        "claude-5-fable-medium",
+        "claude-sonnet-5-medium",
+        "claude-haiku-5-5-medium",
+        "gemini-3-5-flash-medium",
+        "gemini-3-6-flash-medium",
+        "gemini-3-7-flash-medium",
+        "gpt-5-6-sol-medium",
+        "gpt-5-6-terra-medium",
+        "gpt-5-6-luna-medium",
+        "gpt-6-1-sol-medium",
+        "gpt-6-1-terra-medium",
+        "grok-4-6-medium",
+        "grok-4-7-medium",
+        "muse-wonder-1-0-high",
+        "glm-5-3-flash-max",
+        "deepseek-v4-flash-high",
+        "deepseek-v4-1-flash-1017-high",
+        "swe-1-7-medium",
+        "fusion-claude-opus-5-5-medium-sidekick-swe-2-medium",
+        "fusion-claude-fable-5-1-medium-sidekick-swe-2-medium",
+        "fusion-gpt-5-6-sol-high-sidekick-swe-2-medium",
+        "fusion-claude-opus-5-high-sidekick-swe-2-medium",
+        "fusion-claude-sonnet-5-5-high-sidekick-swe-2-medium",
+        "fusion-gpt-6-astra-high-sidekick-swe-2-medium",
+        "fusion-gpt-6-sol-high-sidekick-swe-2-medium",
+        "fusion-gpt-6-1-sol-high-sidekick-swe-2-medium",
+        "fusion-claude-opus-5-5-medium-sidekick-gpt-5-6-luna-high",
+        "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-5-6-sol-high-sidekick-gpt-5-6-luna-high",
+        "fusion-claude-opus-5-high-sidekick-gpt-5-6-luna-high",
+        "fusion-claude-sonnet-5-5-high-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-6-astra-high-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-6-sol-high-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-6-1-sol-high-sidekick-gpt-5-6-luna-high",
+        "fusion-claude-opus-5-5-medium-sidekick-gpt-6-luna-high",
+        "fusion-claude-fable-5-1-medium-sidekick-gpt-6-luna-high",
+        "fusion-gpt-5-6-sol-high-sidekick-gpt-6-luna-high",
+        "fusion-claude-opus-5-high-sidekick-gpt-6-luna-high",
+        "fusion-claude-sonnet-5-5-high-sidekick-gpt-6-luna-high",
+        "fusion-gpt-6-astra-high-sidekick-gpt-6-luna-high",
+        "fusion-gpt-6-sol-high-sidekick-gpt-6-luna-high",
+        "fusion-gpt-6-1-sol-high-sidekick-gpt-6-luna-high",
+        "fusion-claude-fable-5-1-medium-sidekick-gpt-6-1-terra-high",
+        "fusion-gpt-5-6-sol-high-sidekick-gpt-6-1-terra-high",
+        "fusion-claude-opus-5-high-sidekick-gpt-6-1-terra-high",
+        "fusion-claude-sonnet-5-5-high-sidekick-gpt-6-1-terra-high",
+        "fusion-gpt-6-astra-high-sidekick-gpt-6-1-terra-high",
+        "fusion-gpt-6-sol-high-sidekick-gpt-6-1-terra-high",
+        "fusion-gpt-6-1-sol-high-sidekick-gpt-6-1-terra-high",
+        "fusion-claude-opus-5-5-medium-sidekick-glm-5-2",
+        "fusion-claude-fable-5-1-medium-sidekick-glm-5-2",
+        "fusion-gpt-5-6-sol-high-sidekick-glm-5-2",
+        "fusion-claude-opus-5-high-sidekick-glm-5-2",
+        "fusion-claude-sonnet-5-5-high-sidekick-glm-5-2",
+        "fusion-gpt-6-astra-high-sidekick-glm-5-2",
+        "fusion-gpt-6-sol-high-sidekick-glm-5-2",
+        "fusion-gpt-6-1-sol-high-sidekick-glm-5-2",
+        "fusion-claude-opus-5-5-medium-sidekick-gpt-5-6-sol-high",
+        "fusion-claude-fable-5-1-medium-sidekick-gpt-5-6-sol-high",
+        "fusion-claude-opus-5-high-sidekick-gpt-5-6-sol-high",
+        "fusion-claude-sonnet-5-5-high-sidekick-gpt-5-6-sol-high",
+        "fusion-gpt-6-astra-high-sidekick-gpt-5-6-sol-high",
+        "fusion-gpt-6-sol-high-sidekick-gpt-5-6-sol-high",
+        "fusion-gpt-6-1-sol-high-sidekick-gpt-5-6-sol-high",
+        "fusion-claude-fable-5-1-medium-sidekick-swe-2-high",
+        "fusion-gpt-5-6-sol-high-sidekick-swe-2-high",
+        "fusion-claude-opus-5-high-sidekick-swe-2-high",
+        "fusion-claude-sonnet-5-5-high-sidekick-swe-2-high",
+        "fusion-gpt-6-astra-high-sidekick-swe-2-high",
+        "fusion-gpt-6-sol-high-sidekick-swe-2-high",
+        "fusion-gpt-6-1-sol-high-sidekick-swe-2-high",
+        "fusion-claude-fable-5-1-medium-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-5-6-sol-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-claude-opus-5-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-6-astra-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-6-sol-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-6-1-sol-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-claude-opus-5-5-medium-sidekick-claude-haiku-5-5-medium",
+        "fusion-claude-fable-5-1-medium-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-5-6-sol-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-claude-opus-5-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-claude-sonnet-5-5-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-6-astra-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-6-sol-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-6-1-sol-high-sidekick-claude-haiku-5-5-medium",
+        "claude-opus-4-6",
+        "claude-opus-4-6-thinking",
+        "claude-opus-4-6-1m",
+        "claude-opus-4-6-thinking-1m",
+        "gpt-5-4-none",
+        "gpt-5-5-low",
+        "gpt-5-4-mini-low",
+        "claude-sonnet-4-6",
+        "claude-sonnet-4-6-thinking",
+        "claude-sonnet-4-6-1m",
+        "claude-sonnet-4-6-thinking-1m",
+        "kimi-k2-6",
+        "kimi-k2-7",
+        "nemotron-3-ultra-high",
+        "swe-1-6",
+        "deepseek-v4-pro-high",
+        "nemotron-3-5-super-high",
+        "claude-fable-5-2-medium",
+        "kimi-k3-1-pro-max",
+        "fusion-claude-fable-5-2-medium-sidekick-swe-2-medium",
+        "fusion-claude-fable-5-2-medium-sidekick-gpt-5-6-luna-high",
+        "fusion-claude-fable-5-2-medium-sidekick-gpt-6-luna-high",
+        "fusion-claude-fable-5-2-medium-sidekick-gpt-6-1-terra-high",
+        "fusion-claude-fable-5-2-medium-sidekick-glm-5-2",
+        "fusion-claude-fable-5-2-medium-sidekick-gpt-5-6-sol-high",
+        "fusion-claude-fable-5-2-medium-sidekick-swe-2-high",
+        "fusion-claude-opus-5-5-medium-sidekick-swe-2-flash-max",
+        "fusion-claude-fable-5-2-medium-sidekick-swe-2-flash-max",
+        "fusion-claude-fable-5-1-medium-sidekick-swe-2-flash-max",
+        "fusion-claude-opus-5-high-sidekick-swe-2-flash-max",
+        "fusion-claude-sonnet-5-5-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-6-astra-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-6-1-sol-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-6-sol-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-5-6-sol-high-sidekick-swe-2-flash-max",
+        "fusion-claude-fable-5-2-medium-sidekick-claude-sonnet-5-5-medium",
+        "fusion-claude-fable-5-2-medium-sidekick-claude-haiku-5-5-medium",
+        "gemini-4-carbon-medium",
+        "swe-1-6-slow",
+        "swe-2-flash-high",
+        "swe-2-flash-medium",
+        "gpt-6-2-astra-medium",
+        "gemini-4-hydrogen-medium",
+        "gpt-6-2-sol-medium",
+        "fusion-gpt-6-2-astra-high-sidekick-swe-2-medium",
+        "fusion-gpt-6-2-astra-high-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-6-2-sol-high-sidekick-gpt-5-6-luna-high",
+        "fusion-gpt-6-2-astra-high-sidekick-gpt-6-luna-high",
+        "fusion-gpt-6-2-sol-high-sidekick-gpt-6-luna-high",
+        "fusion-gpt-6-2-astra-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-6-2-sol-high-sidekick-claude-haiku-5-5-medium",
+        "fusion-gpt-6-2-astra-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-6-2-sol-high-sidekick-claude-sonnet-5-5-medium",
+        "fusion-gpt-6-2-astra-high-sidekick-swe-2-high",
+        "fusion-gpt-6-2-astra-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-6-2-sol-high-sidekick-swe-2-medium",
+        "fusion-gpt-6-2-sol-high-sidekick-swe-2-flash-max",
+        "fusion-gpt-6-2-astra-high-sidekick-gpt-6-1-terra-high",
+        "fusion-gpt-6-2-astra-high-sidekick-glm-5-2",
+        "fusion-gpt-6-2-astra-high-sidekick-gpt-5-6-sol-high"
+      ],
+      "modelOrder": []
+    }
+  },
+  "storageCleanup": {
+    "worktreeOnMerge": true,
+    "worktreeOnDelete": true,
+    "worktreeUnchanged": true,
+    "browserArtifactsAfterDays": 14,
+    "logsAfterDays": 14
+  },
+  "fastWorktreeCheckout": true,
+  "responseStreamingMode": "turn",
+  "requireConnectDeviceApproval": true,
+  "defaultAutoPull": true,
+  "defaultModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-opus-5-5"
+  },
+  "fallbackModelSelection": {
+    "instanceId": "acpRegistry_devin",
+    "model": "swe-2-high"
+  },
+  "projectSettingsFolded": true,
+  "enableAgentDeviceAccess": true,
+  "enableDeviceSupport": true,
+  "deviceOnboardingCompleted": true,
+  "compactIdleThreads": true,
+  "idleCompaction": "beforeCacheExpires",
+  "snoozeLimitedThreads": true,
+  "autoResumeLimitedThreads": true,
+  "snoozePresets": [
+    {
+      "kind": "at",
+      "day": "today",
+      "time": "18:00"
+    },
+    {
+      "kind": "after",
+      "minutes": 60
+    },
+    {
+      "kind": "after",
+      "minutes": 180
+    },
+    {
+      "kind": "at",
+      "day": "tomorrow",
+      "time": "09:00"
+    },
+    {
+      "kind": "at",
+      "day": "monday",
+      "time": "09:00"
+    }
+  ],
+  "guestSharingEnabled": true,
+  "linkedEnvironmentsEnabled": true,
+  "sidebarAutoSettleKeepPullRequests": true,
+  "backgroundActivity": {
+    "schemaVersion": 1,
+    "profile": "performance",
+    "overrides": {}
+  },
+  "automaticGitFetchInterval": 15000,
+  "providerHealthRefreshInterval": 60000,
+  "backgroundActivityProfile": "performance",
+  "defaultTheme": "saturn",
+  "defaultThemeSetAt": "2026-11-19T00:05:28.187Z",
+  "defaultAppearance": "dark",
+  "defaultAppearanceSetAt": "2026-11-18T23:38:23.816Z",
+  "defaultThreadEnvMode": "worktree",
+  "addProjectBaseDirectory": "~/Important/projects",
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "claude-haiku-5-5",
+    "options": [
+      {
+        "id": "effort",
+        "value": "low"
+      }
+    ]
+  },
+  "removeAgentCreditsOnMerge": true,
+  "sourceControlWritingStyle": {
+    "mode": "conventional_commits"
+  },
+  "pullRequestMergeMethod": "squash",
+  "providerInstances": {
+    "grok": {
+      "driver": "grok",
+      "enabled": false,
+      "config": {
+        "binaryPath": "grok",
+        "customModels": []
+      }
+    },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "homePath": "",
+        "customModels": [],
+        "launchArgs": "",
+        "autoCompactWindow": "300000"
+      }
+    },
+    "opencode": {
+      "driver": "opencode",
+      "enabled": true,
+      "usageAccess": "allowed",
+      "config": {
+        "serverUrl": "",
+        "customModels": []
+      }
+    },
+    "cursor": {
+      "driver": "cursor",
+      "enabled": false,
+      "config": {
+        "binaryPath": "cursor-agent",
+        "apiEndpoint": "",
+        "customModels": []
+      }
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "enabled": false,
+      "config": {
+        "authMethod": "oauth-personal",
+        "gcpProject": "",
+        "gcpLocation": "",
+        "binaryPath": "",
+        "customModels": []
+      }
+    },
+    "acpRegistry_devin": {
+      "driver": "acpRegistry",
+      "displayName": "Devin",
+      "enabled": true,
+      "config": {
+        "agentId": "devin",
+        "distribution": "auto",
+        "registryIconUrl": "https://cdn.agentclientprotocol.com/registry/v1/latest/devin.svg"
+      }
+    },
+    "pi": {
+      "driver": "pi",
+      "displayName": "Pi",
+      "enabled": false
+    },
+    "codex": {
+      "driver": "codex",
+      "enabled": true,
+      "usageAccess": "allowed"
+    }
+  },
+  "usagePriceOverrides": {
+    "muse-spark-1.3-contributor-free": {
+      "inputCostPerMillionTokens": 0.1,
+      "outputCostPerMillionTokens": 0.2,
+      "cacheReadCostPerMillionTokens": 0.002
+    },
+    "step-5-preview-free": {
+      "inputCostPerMillionTokens": 1,
+      "outputCostPerMillionTokens": 2.7,
+      "cacheReadCostPerMillionTokens": 0.05
+    },
+    "union-alpha": {
+      "inputCostPerMillionTokens": 0.8,
+      "outputCostPerMillionTokens": 3.2,
+      "cacheReadCostPerMillionTokens": 0.03
+    },
+    "mimo-v2.6-flash-free": {
+      "inputCostPerMillionTokens": 0.14,
+      "outputCostPerMillionTokens": 0.28,
+      "cacheReadCostPerMillionTokens": 0.0028
+    },
+    "deepseek-v4.1-flash-free": {
+      "inputCostPerMillionTokens": 0.07,
+      "outputCostPerMillionTokens": 0.5,
+      "cacheReadCostPerMillionTokens": 0.003
+    },
+    "space-bunny-free": {
+      "inputCostPerMillionTokens": 0.15,
+      "outputCostPerMillionTokens": 0.6,
+      "cacheReadCostPerMillionTokens": 0.015
+    },
+    "glm-5.3-flash-free": {
+      "inputCostPerMillionTokens": 0.15,
+      "outputCostPerMillionTokens": 0.5,
+      "cacheReadCostPerMillionTokens": 0.03
+    },
+    "claude-fable-5-2": {
+      "inputCostPerMillionTokens": 8,
+      "outputCostPerMillionTokens": 40,
+      "cacheReadCostPerMillionTokens": 0.2,
+      "cacheWriteCostPerMillionTokens": 16
+    }
+  }
+}
