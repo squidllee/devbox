@@ -272,7 +272,6 @@ step_rust() {
 }
 
 # Windows-only items (see install.ps1).
-step_dotnet() { :; }
 step_windows-build() { :; }
 
 step_uv() { [ "$OS" = Linux ] && ! have uv && run bash -c "curl -LsSf https://astral.sh/uv/install.sh | sh" || true; }

@@ -95,7 +95,7 @@ function Run([scriptblock]$b) { Write-Host "+ $b"; if (-not $DryRun) { & $b } }
 function Refresh-Path {
   $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
               [Environment]::GetEnvironmentVariable('Path', 'User') +
-              ";$HOME\.local\bin;$HOME\.bun\bin;$HOME\.cargo\bin;$HOME\.dotnet"
+              ";$HOME\.local\bin;$HOME\.bun\bin;$HOME\.cargo\bin"
 }
 function Set-UserEnv($name, $value) {
   if ([Environment]::GetEnvironmentVariable($name, 'User') -eq $value) { return }
@@ -156,14 +156,6 @@ $StepImpl = @{
     else { Warn 'Tailscale not logged in: set TS_AUTHKEY or follow AGENT_SETUP.md.' }
   }
   'rust' = { if ((Have rustup) -and -not (rustup toolchain list)) { Run { rustup default stable } } }
-  'dotnet' = {  # .NET 8 SDK, user-local like the laptop (loop-w); WiX v4+ ships as a dotnet tool (zest)
-    if (-not (Test-Path "$HOME\.dotnet\dotnet.exe")) {
-      $ch = if ($env:DOTNET_CHANNEL) { $env:DOTNET_CHANNEL } else { '8.0' }
-      Run { & ([scriptblock]::Create((Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -UseBasicParsing).Content)) -Channel $ch }
-      Set-UserPath "$HOME\.dotnet"; Set-UserPath "$HOME\.dotnet\tools"; Refresh-Path
-    }
-    if (-not (Have wix)) { Run { & "$HOME\.dotnet\dotnet.exe" tool install --global wix } }
-  }
   'windows-build' = {
     # MSVC (hyperkey, inkling apps/setup): VS Build Tools 2022 with the C++ workload.
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -255,7 +247,7 @@ if ($config) {
 }
 
 Step 'Check'
-foreach ($c in 't3', 'rex', 'tailscale', 'git', 'gh', 'node', 'pnpm', 'bun', 'claude', 'codex', 'devin', 'opencode', 'cafe', 'go', 'cargo', 'uv', 'rg', 'dotnet', 'wix') {
+foreach ($c in 't3', 'rex', 'tailscale', 'git', 'gh', 'node', 'pnpm', 'bun', 'claude', 'codex', 'devin', 'opencode', 'cafe', 'go', 'cargo', 'uv', 'rg') {
   $p = (Get-Command $c -ErrorAction SilentlyContinue).Source
   '  {0,-10} {1}' -f $c, $(if ($p) { $p } else { '-' })
 }

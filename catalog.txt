@@ -24,7 +24,6 @@ bun           | runtime | Bun                                           | | | Ov
 rust          | runtime | Rust via rustup (repos pin their own toolchains) | | | Rustlang.Rustup | rust |
 go            | runtime | Go                                            | go | | GoLang.Go | go |
 uv            | runtime | uv (Python and Python tools)                  | uv | | astral-sh.uv | uv |
-dotnet        | runtime | .NET 8 SDK + WiX (Windows)                    | | | | dotnet |
 
 gh            | cli     | GitHub CLI (+ login from GH_TOKEN)            | gh | | GitHub.cli | gh gh-auth |
 ripgrep       | cli     | ripgrep                                       | ripgrep | ripgrep | BurntSushi.ripgrep.MSVC | |
