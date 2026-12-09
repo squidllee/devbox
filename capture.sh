@@ -14,6 +14,7 @@ rm -rf "$C"; mkdir -p "$C"/{claude,agents,codex,opencode,t3,home}
 cp_if() { [ -e "$1" ] && cp -R "$1" "$2" || echo "skip (missing): $1"; }
 
 # Claude Code. The rex skill stub is installed by `rex skill setup`, so leave it out.
+cp_if "$CLAUDE/CLAUDE.md"        "$C/claude/"
 cp_if "$CLAUDE/settings.json"    "$C/claude/"
 cp_if "$CLAUDE/keybindings.json" "$C/claude/"
 cp_if "$CLAUDE/skills"           "$C/claude/"

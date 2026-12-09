@@ -96,6 +96,7 @@ sections.claude = () => {
   const out = { ...local, ...tpl };
   if (local.env || tpl.env) out.env = { ...local.env, ...tpl.env };
   writeJson(path.join(dir, "settings.json"), out);
+  copyFile(src("claude/CLAUDE.md"), path.join(dir, "CLAUDE.md"));
   copyFile(src("claude/keybindings.json"), path.join(dir, "keybindings.json"));
   copyTree(src("claude/skills"), path.join(dir, "skills"));
 };
